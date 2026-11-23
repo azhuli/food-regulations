@@ -141,7 +141,7 @@
     gap: 10px;
     background: #FFFDF8;
     border: 1px solid var(--line);
-    border-radius: 999px;
+    border-radius: 8px;
     padding: 12px 18px;
     box-shadow: var(--shadow);
   }
@@ -190,7 +190,8 @@
   .grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-    gap: 18px;
+    gap: 24px;
+    padding: 0 8px 8px 0; /* 留空間給卡片右下層疊 */
   }
 
   .card {
@@ -204,24 +205,19 @@
     overflow: hidden;
     display: flex;
     flex-direction: column;
-  }
-
-  .card::before {
-    content: "";
-    position: absolute;
-    top: 0; left: 0;
-    width: 4px; height: 100%;
-    background: var(--tea-light);
-    transition: background .18s ease;
+    /* 內縮雙線框＋右下層疊一層紙 */
+    outline: 1px solid var(--tea-light);
+    outline-offset: -6px;
+    box-shadow: 5px 5px 0 var(--tea-light);
   }
 
   .card:hover {
-    transform: translateY(-3px);
-    box-shadow: var(--shadow);
-    border-color: var(--tea-light);
+    transform: translate(-2px, -2px);
+    box-shadow: 7px 7px 0 var(--tea-light);
+    border-color: var(--tea);
   }
 
-  .card:hover::before { background: var(--tea); }
+  .card-heading { min-width: 0; }
 
   .card-top {
     display: flex;
@@ -233,19 +229,16 @@
   .ordinal {
     font-family: "Noto Serif TC", serif;
     font-weight: 700;
-    font-size: 15px;
+    font-size: 17px;
     color: var(--tea);
-    background: var(--tea-tint);
-    border: 1px solid var(--tea-light);
-    border-radius: 6px;
-    padding: 2px 9px;
     letter-spacing: 3px;
+    margin: 0 0 3px;
   }
 
   .card-icon {
     width: 34px;
     height: 34px;
-    border-radius: 9px;
+    border-radius: 8px;
     background: var(--tea-tint);
     display: flex;
     align-items: center;
@@ -258,7 +251,7 @@
 
   .card-wm {
     position: absolute;
-    right: 10px;
+    right: 46px;
     bottom: -6px;
     font-family: "Noto Serif TC", serif;
     font-weight: 900;
@@ -275,7 +268,7 @@
     font-family: "Noto Serif TC", serif;
     font-size: 18px;
     font-weight: 900;
-    margin: 16px 0 6px;
+    margin: 0 0 6px;
     color: var(--ink);
     line-height: 1.4;
     letter-spacing: 2px;
@@ -294,8 +287,8 @@
     align-items: center;
     justify-content: space-between;
     margin-top: 16px;
-    padding-top: 12px;
-    border-top: 1px dashed var(--line);
+    padding-top: 10px;
+    border-top: 1px solid var(--tea-light);
   }
 
   .card-foot .count {
@@ -371,7 +364,7 @@
   /* ---------- List header (層二) ---------- */
   .list-header {
     display: flex;
-    align-items: flex-start;
+    align-items: flex-end;
     justify-content: space-between;
     gap: 16px;
     margin-bottom: 20px;
@@ -379,16 +372,13 @@
   }
 
   .list-header .lh-ordinal {
+    display: block;
     font-family: "Noto Serif TC", serif;
     font-weight: 700;
-    font-size: 14px;
+    font-size: 17px;
     color: var(--tea);
-    background: var(--tea-tint);
-    border: 1px solid var(--tea-light);
-    border-radius: 6px;
-    padding: 2px 9px;
-    letter-spacing: 1px;
-    margin-right: 8px;
+    letter-spacing: 3px;
+    margin: 0 0 3px;
   }
 
   .list-header h2 {
@@ -396,14 +386,14 @@
     font-size: 22px;
     margin: 0;
     color: var(--ink);
-    display: inline;
+    display: block;
   }
 
   .list-header .lh-count {
     font-size: 12.5px;
     color: var(--gray-soft);
     white-space: nowrap;
-    padding-top: 6px;
+    padding-bottom: 4px;
   }
 
   .mini-search {
@@ -412,7 +402,7 @@
     gap: 8px;
     background: #FFFDF8;
     border: 1px solid var(--line);
-    border-radius: 999px;
+    border-radius: 8px;
     padding: 9px 16px;
     box-shadow: var(--shadow);
     margin-bottom: 18px;
@@ -457,19 +447,16 @@
 
   .law-item:hover { background: var(--tea-tint); }
 
-  .law-icon {
-    width: 30px;
-    height: 30px;
-    border-radius: 8px;
-    background: var(--tea-tint);
-    color: var(--tea-dark);
-    display: flex;
-    align-items: center;
-    justify-content: center;
+  .law-type {
+    width: 2.8em;
     flex-shrink: 0;
+    font-family: "Noto Serif TC", serif;
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 1px;
+    color: var(--tea);
+    white-space: nowrap;
   }
-
-  .law-icon svg { width: 15px; height: 15px; }
 
   .law-name {
     flex: 1;
@@ -479,49 +466,21 @@
   }
 
   .law-tag {
-    font-size: 11.5px;
-    color: var(--tea-dark);
-    background: var(--tea-tint);
-    border: 1px solid var(--tea-light);
-    border-radius: 999px;
-    padding: 2px 9px;
+    font-size: 12px;
+    color: var(--gray-soft);
     white-space: nowrap;
     font-variant-numeric: tabular-nums;
     flex-shrink: 0;
+    text-align: right;
   }
 
-  .law-item .chevron {
+  .law-ext-ic {
     width: 14px; height: 14px;
-    color: var(--gray-soft);
+    color: var(--seal);
     flex-shrink: 0;
-    transition: transform .15s ease;
   }
 
-  .law-item:hover .chevron { transform: translateX(3px); color: var(--tea-dark); }
-
-  /* 外部連結項目：與一般法規明顯區隔 */
-  .law-item.is-external .law-icon { background: #F6E4DC; color: var(--seal); }
-  .law-ext-badge {
-    display: inline-flex; align-items: center; gap: 4px;
-    font-size: 11.5px; font-weight: 600;
-    color: var(--seal); background: #F6E4DC;
-    border: 1px solid #E3BFB2; border-radius: 999px;
-    padding: 2px 9px; white-space: nowrap; flex-shrink: 0;
-  }
-  .law-ext-badge svg { width: 11px; height: 11px; }
-  .law-item.is-external .chevron { color: var(--seal); }
-  .law-item.is-external:hover .chevron { transform: translate(2px,-2px); color: var(--seal); }
-  /* 問答集項目：與法條明顯區隔 */
-  .law-item.is-qa .law-icon { background: #DDEBF5; color: #2D6A9F; }
-  .law-qa-badge {
-    display: inline-flex; align-items: center;
-    font-size: 11.5px; font-weight: 600;
-    color: #2D6A9F; background: #DDEBF5;
-    border: 1px solid #B5D0E4; border-radius: 999px;
-    padding: 2px 9px; white-space: nowrap; flex-shrink: 0;
-  }
-  .law-item.is-qa:hover { background: #EEF5FA; }
-  .law-item.is-qa:hover .chevron { color: #2D6A9F; }
+  .law-item.is-external .law-type { color: var(--seal); }
   .ext-hint {
     padding: 22px 18px; text-align: center; color: var(--gray); font-size: 13.5px; line-height: 1.7;
   }
@@ -545,7 +504,7 @@
     padding: 12px;
     background: var(--bg-alt);
     border: 1px solid var(--line);
-    border-radius: 10px;
+    border-radius: 8px;
     max-height: 96px;
     overflow-y: auto;
   }
@@ -556,7 +515,7 @@
     color: var(--tea-dark);
     background: #FFFDF8;
     border: 1px solid var(--tea-light);
-    border-radius: 999px;
+    border-radius: 4px;
     padding: 3px 10px;
     cursor: pointer;
     white-space: nowrap;
@@ -583,7 +542,7 @@
   }
   .chapter-filter-chip {
     padding: 5px 13px;
-    border-radius: 6px;
+    border-radius: 4px;
     font-size: 12.5px;
     cursor: pointer;
     background: #f0ebe3;
@@ -674,7 +633,7 @@
   .article-card {
     background: #FFFDF8;
     border: 1px solid var(--line);
-    border-radius: 12px;
+    border-radius: 14px;
     overflow: hidden;
     scroll-margin-top: 90px;
     transition: border-color .15s ease;
@@ -698,7 +657,7 @@
     font-size: 14.5px;
     color: var(--tea-dark);
     background: var(--tea-tint);
-    border-radius: 6px;
+    border-radius: 4px;
     padding: 2px 9px;
     flex: 0 1 auto;
     min-width: 0;
@@ -750,33 +709,11 @@
   .article-body .annex-wrap .annex-subtitle {
     font-weight: 600;
     color: var(--tea-dark);
-    font-size: 13.5px;
-    margin: 10px 0 4px 0;
-    border-left: 3px solid var(--tea);
-    padding-left: 8px;
-  }
-  .article-body table.annex-table {
-    white-space: normal;
-    width: 100%;
-    border-collapse: collapse;
-    margin: 6px 0 12px 0;
     font-size: 13px;
-    line-height: 1.55;
-  }
-  .article-body table.annex-table th,
-  .article-body table.annex-table td {
-    border: 1px solid var(--line);
-    padding: 5px 9px;
-    text-align: left;
-    vertical-align: top;
-  }
-  .article-body table.annex-table th {
-    background: var(--tea-light);
-    color: var(--tea-dark);
-    font-weight: 600;
-  }
-  .article-body table.annex-table tr:nth-child(even) td {
-    background: rgba(0,0,0,.018);
+    margin: 12px 0 8px 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    padding: 4px 0;
   }
   .article-body .annex-list {
     white-space: normal;
@@ -795,89 +732,105 @@
     margin: 0 0 12px 0;
     color: var(--ink);
   }
-  .reg-table-block .annex-h {
-    font-size: 14px;
-    font-weight: 700;
+  /* 附表標題統一：上下細線（獨立附表的首行粗體標題 + .annex-h） */
+  .article-body .annex-h,
+  .article-body .annex-title,
+  .reg-table-block > p:first-child:has(> strong:only-child) {
+    font-size: 13px;
+    font-weight: 600;
     color: var(--tea-dark);
-    margin: 16px 0 8px 0;
-    padding-bottom: 4px;
-    border-bottom: 2px solid var(--tea);
+    margin: 12px 0 8px 0;
+    padding: 4px 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
   }
+  .reg-table-block > p:first-child > strong:only-child { font-weight: 600; }
   .reg-table-block .annex-h2 {
     font-size: 13px;
     font-weight: 600;
-    color: var(--ink);
-    margin: 14px 0 5px 0;
-    background: var(--tea-light);
-    padding: 4px 8px;
-    border-radius: 4px;
+    color: var(--tea-dark);
+    margin: 12px 0 8px 0;
+    padding: 4px 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
   }
-  .reg-table-block table.annex-table,
-  .reg-table-block table.reg-table {
+  .article-body table.annex-table,
+  .article-body table.reg-table {
+    white-space: normal;
     width: 100%;
     border-collapse: collapse;
     margin: 4px 0 12px 0;
     font-size: 13px;
     line-height: 1.5;
   }
-  .reg-table-block .table-scroll {
+  .article-body .table-scroll {
+    white-space: normal;
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
     margin: 4px 0 12px 0;
   }
-  .reg-table-block .table-scroll table.annex-table,
-  .reg-table-block .table-scroll table.reg-table {
+  .article-body .table-scroll table.annex-table,
+  .article-body .table-scroll table.reg-table {
     margin: 0;
     min-width: 360px;
   }
-  .reg-table-block table.annex-table th,
-  .reg-table-block table.annex-table td,
-  .reg-table-block table.reg-table th,
-  .reg-table-block table.reg-table td {
+  .article-body table.annex-table th,
+  .article-body table.annex-table td,
+  .article-body table.reg-table th,
+  .article-body table.reg-table td {
     border: 1px solid var(--line);
     padding: 5px 9px;
     text-align: left;
     vertical-align: top;
   }
-  .reg-table-block table.annex-table th,
-  .reg-table-block table.reg-table th {
+  .article-body table.annex-table th,
+  .article-body table.reg-table th {
     background: var(--tea-light);
     color: var(--tea-dark);
     font-weight: 600;
     white-space: nowrap;
   }
-  .reg-table-block table.annex-table td.cat-row,
-  .reg-table-block table.reg-table td.cat-row {
+  .article-body table.annex-table td.cat-row,
+  .article-body table.reg-table td.cat-row {
     background: rgba(0,0,0,.04);
     font-weight: 600;
     color: var(--tea-dark);
   }
-  .reg-table-block table.annex-table tr:hover td:not(.cat-row),
-  .reg-table-block table.reg-table tr:hover td:not(.cat-row) {
+  .article-body table.annex-table tr:hover td:not(.cat-row),
+  .article-body table.reg-table tr:hover td:not(.cat-row) {
     background: var(--tea-light);
   }
-  .reg-table-block .annex-notes {
+  .article-body .annex-notes {
     margin-top: 14px;
     padding: 10px 12px;
-    background: rgba(0,0,0,.025);
-    border-radius: 6px;
-    border-left: 3px solid var(--tea);
+    background: var(--tea-tint);
+    border: 1px solid var(--tea-light);
+    border-radius: 4px;
     font-size: 12.5px;
     line-height: 1.7;
   }
-  .reg-table-block .annex-notes .notes-title {
+  .article-body .annex-notes > p { margin: 0; }
+  .article-body .annex-notes > p + p { margin-top: 4px; }
+  .article-body .annex-notes .notes-title {
     font-weight: 700;
     color: var(--tea-dark);
     margin: 0 0 6px 0;
   }
-  .reg-table-block .annex-notes ol {
+  .article-body .annex-notes ol {
     margin: 0;
     padding-left: 20px;
   }
-  .reg-table-block .annex-notes li {
+  .article-body .annex-notes li {
     margin-bottom: 3px;
-    color: var(--muted);
   }
+  /* 條文層級：款級小標（粗體、無線）／一般行／各目（懸掛縮排） */
+  .article-body .annex-sub2 {
+    font-weight: 600;
+    color: var(--tea-dark);
+    margin: 14px 0 6px 0;
+  }
+  .article-body .annex-line { margin: 0 0 6px 0; }
+  .article-body .annex-item { padding-left: 1.9em; text-indent: -1.9em; }
   
 
   .article-card.open .article-body { display: block; }
@@ -885,7 +838,7 @@
   .article-body mark, .art-preview mark, .law-name mark {
     background: var(--tea-light);
     color: var(--tea-dark);
-    border-radius: 3px;
+    border-radius: 4px;
     padding: 0 2px;
   }
 
@@ -900,7 +853,7 @@
     font-size: 14px;
     font-weight: 600;
     padding: 12px 22px;
-    border-radius: 10px;
+    border-radius: 8px;
     text-decoration: none;
     transition: background .18s ease, transform .18s ease;
     box-shadow: var(--shadow);
@@ -1005,11 +958,9 @@
       color: #B0A898;
     }
 
-    /* 第一層：序號標籤 */
+    /* 第一層：序號 */
     .ordinal {
-      color: var(--tea-dark);
-      background: var(--tea-tint);
-      border-color: var(--tea-light);
+      color: var(--tea);
     }
 
     /* 第一層：圖示 */
@@ -1030,9 +981,7 @@
 
     /* 第二層：序號標籤 */
     .list-header .lh-ordinal {
-      color: var(--tea-dark);
-      background: var(--tea-tint);
-      border-color: var(--tea-light);
+      color: var(--tea);
     }
 
     /* 第二層：法規列表項目 */
@@ -1049,9 +998,7 @@
       background: #2D2518;
     }
 
-    .law-item.is-external .law-icon,
-    .law-ext-badge { background: #3A2622; color: #E8B3A3; border-color: #6B3F35; }
-    .law-item.is-external .chevron { color: #E8B3A3; }
+    .law-item.is-external .law-type, .law-ext-ic { color: #E8B3A3; }
     .ext-hint { color: #CFC6B8; }
     .ext-hint strong { color: #E8B3A3; }
 
@@ -1061,14 +1008,7 @@
     }
 
     .law-tag {
-      color: var(--tea-dark);
-      background: var(--tea-tint);
-      border-color: var(--tea-light);
-    }
-
-    .law-icon {
-      color: var(--tea-dark);
-      background: var(--tea-tint);
+      color: var(--gray-soft);
     }
 
     /* 第三層：法規名稱標題 h2 */
@@ -1111,16 +1051,40 @@
       color: #EDE8DF;
       border-top-color: var(--line);
     }
-    .article-body table.annex-table th {
+    .article-body table.annex-table th,
+    .article-body table.reg-table th {
       background: rgba(255,255,255,.08);
       color: var(--tea-dark);
     }
     .article-body table.annex-table td,
-    .article-body table.annex-table th {
-      border-color: rgba(255,255,255,.12);
+    .article-body table.annex-table th,
+    .article-body table.reg-table td,
+    .article-body table.reg-table th {
+      border-color: rgba(255,255,255,.18);
     }
-    .article-body table.annex-table tr:nth-child(even) td {
+    .article-body table.annex-table tr:nth-child(even) td:not(.cat-row),
+    .article-body table.reg-table tr:nth-child(even) td:not(.cat-row) {
       background: rgba(255,255,255,.04);
+    }
+    .article-body table.annex-table td.cat-row,
+    .article-body table.reg-table td.cat-row {
+      background: rgba(255,255,255,.10);
+    }
+    .article-body table.annex-table tr:hover td:not(.cat-row),
+    .article-body table.reg-table tr:hover td:not(.cat-row) {
+      background: rgba(255,255,255,.12);
+    }
+    .article-body .annex-h,
+    .article-body .annex-title,
+    .reg-table-block > p:first-child:has(> strong:only-child),
+    .reg-table-block .annex-h2,
+    .article-body .annex-wrap .annex-subtitle {
+      border-top-color: rgba(255,255,255,.22);
+      border-bottom-color: rgba(255,255,255,.22);
+    }
+    .article-body .annex-notes {
+      background: rgba(255,255,255,.05);
+      border-color: rgba(255,255,255,.18);
     }
 
     /* 條號跳轉列 */
@@ -1403,7 +1367,7 @@
       ordinal: "伍",
       title: "食品原料查詢",
       desc: "可供食品使用之原料品項、限制事項及相關公告查詢。",
-      icon: `<path d="M3 6h18M3 12h18M3 18h18"></path><circle cx="7" cy="6" r="1.5" fill="currentColor" stroke="none"></circle><circle cx="7" cy="12" r="1.5" fill="currentColor" stroke="none"></circle><circle cx="7" cy="18" r="1.5" fill="currentColor" stroke="none"></circle>`,
+      icon: `<path d="M5 19c0-8 5-13 14-14 0 9-5 14-14 14z"></path><path d="M5 19c3-5 6-8 10-10"></path>`,
       laws: [
         "食品原料整合查詢平台"
       ]
@@ -1441,7 +1405,7 @@
       ordinal: "捌",
       title: "食品追蹤追溯",
       desc: "食品業者建立追溯追蹤系統之義務、範圍與申報規定。",
-      icon: `<path d="M3 12h4l3-9 4 18 3-9h4"></path>`,
+      icon: `<circle cx="6" cy="19" r="2"></circle><circle cx="18" cy="5" r="2"></circle><path d="M12 19h4.5a3.5 3.5 0 000-7h-8a3.5 3.5 0 010-7H12"></path>`,
       laws: [
         "非追不可",
         "應建立食品追溯追蹤系統之食品業者修正規定_20240425",
@@ -1656,18 +1620,19 @@
       card.innerHTML = `
         <div class="card-wm">${cat.ordinal.slice(-1)}</div>
         <div class="card-top">
-          <span class="ordinal">${cat.ordinal}</span>
+          <div class="card-heading">
+            <div class="ordinal">${cat.ordinal}</div>
+            <h3>${cat.title}</h3>
+          </div>
           <div class="card-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${cat.icon}</svg>
           </div>
         </div>
-        <h3>${cat.title}</h3>
         <p class="desc">${cat.desc}</p>
         <div class="card-foot">
           <span class="count">共 ${cat.laws ? cat.laws.length : 0} 筆法規</span>
           <span class="go">
-            查看
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18"></polyline></svg>
           </span>
         </div>
       `;
@@ -1705,6 +1670,25 @@
     return !!(externalLinks[raw] && !(la && la.length));
   }
 
+  function lawType(raw, name, isExt, isQA) {
+    if (isExt) return '官網';
+    if (isQA) return '問答';
+    const n = name.replace(/[（(][^）)]*[）)]\s*$/, '').trim();
+    const rules = [
+      [/草案$/, '草案'], [/施行細則$/, '細則'], [/辦法$/, '辦法'], [/準則$/, '準則'],
+      [/標準$/, '標準'], [/指引$/, '指引'], [/規範$/, '規範'], [/(規定|規則)$/, '規定'],
+      [/事項$/, '事項'], [/原則$/, '原則'], [/(方法|檢驗)$/, '方法'], [/(法|條例)$/, '法']
+    ];
+    for (const [re, t] of rules) if (re.test(n)) return t;
+    const loose = [
+      [/草案/, '草案'], [/檢驗方法|試驗法/, '方法'], [/公文|字第/, '公文'],
+      [/附表|附錄/, '附表'], [/要點|程序/, '規定'], [/類別|規模|人員|證照|驗證/, '規定'],
+      [/參考物質|品項/, '清單']
+    ];
+    for (const [re, t] of loose) if (re.test(n)) return t;
+    return '其他';
+  }
+
   function renderLawList(cat, laws) {
     lawListEl.innerHTML = '';
     if (!laws || laws.length === 0) {
@@ -1728,19 +1712,14 @@
       const isExt = isExternalOnly(raw);
       const item = document.createElement('div');
       const isQA = !isExt && /問答/.test(raw);
-      item.className = isExt ? 'law-item is-external' : (isQA ? 'law-item is-qa' : 'law-item');
+      item.className = isExt ? 'law-item is-external' : 'law-item';
       if (isExt) item.title = '點擊前往官方外部查詢網站';
       item.setAttribute('role', 'button');
       item.setAttribute('tabindex', '0');
       item.innerHTML = `
-        <div class="law-icon">
-          ${isExt ? EXT_ICON_SVG : (isQA ? `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 01-8 8H6l-3 3V12a8 8 0 018-8h2a8 8 0 018 8z"></path><path d="M9.8 9.5a2.3 2.3 0 114 1.5c-.8.7-1.8 1-1.8 2.2"></path><circle cx="12" cy="16.2" r=".6" fill="currentColor"></circle></svg>` : `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14a1 1 0 01-1 1H6a1 1 0 01-1-1V4a1 1 0 011-1z"></path><path d="M14 3v4h4"></path><line x1="8" y1="12" x2="16" y2="12"></line><line x1="8" y1="16" x2="14" y2="16"></line></svg>`)}
-        </div>
+        <span class="law-type">${lawType(raw, name, isExt, isQA)}</span>
         <span class="law-name">${name}</span>
-        ${isExt ? `<span class="law-ext-badge">${EXT_ICON_SVG}外部官方網站</span>` : ''}
-        ${isQA ? `<span class="law-qa-badge">問答集</span>` : ''}
-        ${tag ? `<span class="law-tag">${tag}</span>` : ''}
-        ${isExt ? EXT_ICON_SVG.replace('<svg ', '<svg class="chevron" ') : `<svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>`}
+        ${isExt ? EXT_ICON_SVG.replace('<svg ', '<svg class="law-ext-ic" ') : (tag ? `<span class="law-tag">${tag}</span>` : '')}
       `;
       const open = () => openLaw(cat, raw);
       item.addEventListener('click', open);
@@ -2953,13 +2932,32 @@ Object.assign(lawArticles, {"食品安全衛生管理法修正草案_行政院_2
     // 若 content 包含 HTML（reg-table-block），處理前綴純文字後直接輸出 HTML 部分
     if (text.includes('<div class="reg-table-block">')) {
       const idx = text.indexOf('<div class="reg-table-block">');
-      const prefix = text.slice(0, idx).trim();
+      let prefix = text.slice(0, idx).trim();
       let html = text.slice(idx);
+      // 前綴若與 HTML 區塊的首行標題重複，就不再顯示前綴（前綴仍保留給列表預覽用）
+      const _tm = html.match(/^<div class="reg-table-block"><p><strong>([\s\S]*?)<\/strong><\/p>/);
+      if (_tm && _tm[1].replace(/<[^>]*>/g, '').trim() === prefix) prefix = '';
+      // 表格後的「註1：…」純段落，包成備註框
+      html = html.replace(/<p class="table-note">([\s\S]*?)<\/p>/g, '<div class="annex-notes"><p>$1</p></div>')
+                 .replace(/<p>((?:備註|註\d*)[：:][\s\S]*?)<\/p>/g, '<div class="annex-notes"><p>$1</p></div>');
+      // 表格後的段落內以 <br> 接「註N：」者（如營養標示附表），整段包成備註框
+      html = html.replace(/(?<!<div class="annex-notes">)<p>((?:(?!<\/p>)[\s\S])*?<br>\s*(?:備註|註\d*)[：:][\s\S]*?)<\/p>/g, '<div class="annex-notes"><p>$1</p></div>');
+      // 區塊後方殘留的純文字「備註：／一、二、…」，包成備註框
+      html = html.replace(/(<\/div>)\s*\n((?:備註|註\d*)[：:][^<]*)$/, (m0, c, tail) => {
+        const ls = tail.split('\n').map(x => x.trim()).filter(Boolean);
+        let head = '';
+        if (/^(備註|註\d*)[：:]$/.test(ls[0])) { head = `<div class="notes-title">${ls[0].replace(/[：:]$/, '')}</div>`; ls.shift(); }
+        return c + '<div class="annex-notes">' + head + ls.map(x => `<p>${x}</p>`).join('') + '</div>';
+      });
+      // 前綴若是單行短標題（無句讀），用標題樣式（上下細線）顯示
+      const _isTitle = prefix && /^[^\n。，；：]{1,40}$/.test(prefix);
       // 若尚無 table-scroll 容器，把每個 <table> 包進可橫向滾動的容器
       if (!html.includes('class="table-scroll"')) {
         html = html.replace(/<table /g, '<div class="table-scroll"><table ').replace(/<\/table>/g, '</table></div>');
       }
-      const prefixHtml = prefix ? hlText(prefix, q).replace(/\n/g, '<br>') + '<br><br>' : '';
+      const prefixHtml = !prefix ? '' : _isTitle
+        ? `<div class="annex-title">${hlText(prefix, q)}</div>`
+        : hlText(prefix, q).replace(/\n/g, '<br>') + '<br><br>';
       // 注意：HTML 表格部分不在字串層做 regex highlight（會破壞 DOM 結構）
       // 改由呼叫端插入 DOM 後透過 highlightDomNode() 做 text-node 層級 highlight
       return prefixHtml + html;
@@ -2969,7 +2967,23 @@ Object.assign(lawArticles, {"食品安全衛生管理法修正草案_行政院_2
       if (text.includes('@@TABLE')) {
         return formatAnnexBody(text, q);
       }
-      // 純條文
+      // 純條文（行首為「備註：」「註1：」的連續行，包成備註框）
+      if (/(^|\n)(備註|註\d*)[：:]/.test(text)) {
+        const noteRe = /^(備註|註\d*)[：:]/;
+        const ls = text.split('\n');
+        let out = '', buf = [], nbuf = [];
+        const flushText = () => { if (buf.length) { out += hlText(buf.join('\n'), q).replace(/\n/g, '<br>'); buf = []; } };
+        const flushNote = () => { if (nbuf.length) { out += `<div class="annex-notes"><p>${hlText(nbuf.join('\n'), q).replace(/\n/g, '<br>')}</p></div>`; nbuf = []; } };
+        const contRe = /^([一二三四五六七八九十]+、|[（(][一二三四五六七八九十\d]+[)）]|\d+[.、])/;
+        ls.forEach(l => {
+          const t = l.trim();
+          if (noteRe.test(t)) { flushText(); nbuf.push(t); }
+          else if (nbuf.length && t && contRe.test(t)) { nbuf.push(t); }
+          else { flushNote(); buf.push(l); }
+        });
+        flushText(); flushNote();
+        return out;
+      }
       return hlText(text, q).replace(/\n/g, '<br>');
     }
 
@@ -2982,6 +2996,15 @@ Object.assign(lawArticles, {"食品安全衛生管理法修正草案_行政院_2
       const part = parts[i];
       if (!part) continue;
 
+      if (/^【(備註|附註|註)】$/.test(part)) {
+        // 【備註】區塊：整段包成備註框，「一、二、」是備註項目而非小標題
+        i++;
+        const nb = (parts[i] || '').trim();
+        html += `<div class="annex-notes"><div class="notes-title">${hlText(part.slice(1, -1), q)}</div>`
+          + nb.split('\n').map(l => l.trim()).filter(Boolean).map(l => `<p>${hlText(l, q)}</p>`).join('')
+          + '</div>';
+        continue;
+      }
       if (part.startsWith('【') && part.endsWith('】')) {
         html += `<div class="annex-wrap"><div class="annex-subtitle">${hlText(part, q)}</div>`;
         i++;
@@ -3020,7 +3043,7 @@ Object.assign(lawArticles, {"食品安全衛生管理法修正草案_行政院_2
         if (rows.length === 0) continue;
 
         const headers = rows[0].split('||');
-        html += '<div style="overflow-x:auto;margin:10px 0"><table class="annex-table" style="min-width:600px"><thead><tr>';
+        html += '<div class="table-scroll"><table class="annex-table"><thead><tr>';
         headers.forEach(h => { html += `<th>${hlText(h.trim(), q)}</th>`; });
         html += '</tr></thead><tbody>';
         for (let r = 1; r < rows.length; r++) {
@@ -3028,7 +3051,8 @@ Object.assign(lawArticles, {"食品安全衛生管理法修正草案_行政院_2
           const cells = rows[r].split('||');
           html += '<tr>';
           cells.forEach((c, ci) => {
-            const style = ci === 0 ? ' style="white-space:nowrap;font-weight:600"' : (ci === 1 ? ' style="white-space:nowrap;font-size:12px;color:var(--muted)"' : '');
+            // 只有「純英文／符號」的第二欄才用灰色小字（如色素的英文名稱），其餘欄位與一般表格一致
+            const style = (ci === 1 && /^[A-Za-z0-9\s\-–,.;:'’"()（）\/&+αβγδ]+$/.test(c.trim())) ? ' style="white-space:nowrap;font-size:12px;color:var(--muted)"' : '';
             html += `<td${style}>${hlText(c.trim(), q)}</td>`;
           });
           html += '</tr>';
@@ -3038,24 +3062,28 @@ Object.assign(lawArticles, {"食品安全衛生管理法修正草案_行政院_2
       }
 
       // 數字小標題（如 1. 總砷及無機砷：）
+      // 款級小標：短標題，或以「：」結尾、引出下列各目者 → 粗體（無線）；整句條文 → 一般文字
+      const _isHeadLike = l => (l.length <= 25 && !/[。；，]$/.test(l)) || /[：:]$/.test(l);
       const numHeader = line.match(/^(\d+)\.\s(.+)/);
       if (numHeader) {
-        html += `<div class="annex-subtitle" style="margin-top:12px">${hlText(line, q)}</div>`;
+        html += `<div class="${_isHeadLike(line) ? 'annex-sub2' : 'annex-line'}">${hlText(line, q)}</div>`;
         i++;
         continue;
       }
 
       // 中文數字小標題（一、二、）
+      // 「一、二、…」款項一律當一般條文（不加粗），避免與整句款項混用而顯得雜亂
       if (/^[一二三四五六七八九十]+、/.test(line)) {
-        html += `<div class="annex-subtitle" style="margin-top:8px">${hlText(line, q)}</div>`;
+        html += `<div class="annex-line">${hlText(line, q)}</div>`;
         i++;
         continue;
       }
 
       // 備註文字
-      if (line.startsWith('備註') || line.startsWith('註')) {
-        html += `<div style="font-size:12.5px;color:var(--muted);margin-top:8px">${hlText(line, q)}</div>`;
-        i++;
+      if (/^(備註|註\d*)\s*[：:]/.test(line)) {
+        const nl = [];
+        while (i < lines.length && /^(備註|註\d*)\s*[：:]/.test(lines[i])) { nl.push(lines[i]); i++; }
+        html += `<div class="annex-notes"><p>${nl.map(x => hlText(x, q)).join('<br>')}</p></div>`;
         continue;
       }
 
@@ -3077,14 +3105,14 @@ Object.assign(lawArticles, {"食品安全衛生管理法修正草案_行政院_2
         });
 
         if (isLimitTable) {
-          html += '<table class="annex-table"><thead><tr><th>食品品項</th><th>限量 / 規定</th></tr></thead><tbody>';
+          html += '<div class="table-scroll"><table class="annex-table"><thead><tr><th>食品品項</th><th>限量 / 規定</th></tr></thead><tbody>';
           items.forEach(it => {
             const colonIdx = it.indexOf('：');
             const k = it.slice(0, colonIdx).trim();
             const v = it.slice(colonIdx + 1).trim();
             html += `<tr><td>${hlText(k, q)}</td><td>${hlText(v, q)}</td></tr>`;
           });
-          html += '</tbody></table>';
+          html += '</tbody></table></div>';
         } else {
           html += '<ul class="annex-list">';
           items.forEach(it => { html += `<li>${hlText(it, q)}</li>`; });
@@ -3103,7 +3131,7 @@ Object.assign(lawArticles, {"食品安全衛生管理法修正草案_行政院_2
           i++;
         }
         // 每行格式：品名（英文）：說明
-        html += '<table class="annex-table"><thead><tr><th>品名</th><th>說明</th></tr></thead><tbody>';
+        html += '<div class="table-scroll"><table class="annex-table"><thead><tr><th>品名</th><th>說明</th></tr></thead><tbody>';
         rows.forEach(r => {
           // 拆：品名（英文）  vs  說明
           const colonIdx = r.indexOf('：');
@@ -3115,12 +3143,13 @@ Object.assign(lawArticles, {"食品安全衛生管理法修正草案_行政院_2
           );
           html += `<tr><td style="white-space:nowrap">${(() => { const hr = q ? hlRegex(q, escHtml) : null; return hr ? nameFmt.replace(hr, m=>`<mark>${m}</mark>`) : nameFmt; })()}</td><td>${hlText(desc, q)}</td></tr>`;
         });
-        html += '</tbody></table>';
+        html += '</tbody></table></div>';
         continue;
       }
 
-      // 一般行
-      html += hlText(line, q) + '<br>';
+      // 一般行（「(一)」「(1)」開頭的各目縮排並懸掛對齊）
+      const _cls = /^[（(]([一二三四五六七八九十]+|\d+)[)）]/.test(line) ? 'annex-line annex-item' : 'annex-line';
+      html += `<div class="${_cls}">${hlText(line, q)}</div>`;
       i++;
     }
     return html;
@@ -3156,7 +3185,10 @@ Object.assign(lawArticles, {"食品安全衛生管理法修正草案_行政院_2
 
       const _previewText = a.content.includes('<') ? a.content.slice(0, a.content.indexOf('<')) : a.content;
       const _isTable = _previewText.trim().startsWith('@@TABLE') || _previewText.trim() === '';
-      const preview = _isTable ? '' : _previewText.split('\n')[0].slice(0, 60);
+      let _pv = _isTable ? '' : _previewText.split('\n')[0];
+      // 預覽開頭若重複條號（如「表二　…」），去掉條號，避免與左側標籤重複
+      if (_pv.startsWith(a.no)) _pv = _pv.slice(a.no.length).replace(/^[\s\u3000:：、.]+/, '');
+      const preview = _pv.slice(0, 60);
 
       card.innerHTML = `
         <div class="article-head">
