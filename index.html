@@ -14,13 +14,13 @@
   :root{
     --bg: #F8F4EA;
     --bg-alt: #F1EADC;
-    --tea: #A9784C;
+    --tea: #855830;
     --tea-dark: #6E4E30;
     --tea-light: #E4D2B4;
     --tea-tint: #F0E3CB;
     --ink: #3B362F;
-    --gray: #746C60;
-    --gray-soft: #A79E90;
+    --gray: #5F574C;
+    --gray-soft: #6B6255;
     --line: #DCD2BF;
     --seal: #8C4A3A;
     --muted: #8A8278;
@@ -534,7 +534,7 @@
   }
   .chapter-filter-label {
     font-size: 11px;
-    color: #999;
+    color: var(--gray-soft);
     align-self: center;
     margin-right: 2px;
     white-space: nowrap;
@@ -545,9 +545,9 @@
     border-radius: 4px;
     font-size: 12.5px;
     cursor: pointer;
-    background: #f0ebe3;
-    border: 1.5px solid #d8cfc3;
-    color: #6b5f52;
+    background: var(--bg-alt);
+    border: 1.5px solid var(--line);
+    color: var(--gray);
     transition: background 0.15s, color 0.15s, border-color 0.15s;
     white-space: normal;
     max-width: 100%;
@@ -556,7 +556,7 @@
     font-weight: 500;
   }
   .chapter-filter-chip:hover {
-    background: #e5ddd3;
+    background: var(--tea-tint);
     border-color: var(--tea);
     color: var(--tea);
   }
@@ -919,7 +919,7 @@
       --tea-tint: #38291A;
       --ink: #F5EFE6;
       --gray: #B0A898;
-      --gray-soft: #806C58;
+      --gray-soft: #A8937C;
       --line: #42382E;
       --seal: #C87060;
       --muted: #907860;
@@ -1176,7 +1176,7 @@
     }
     #directResults .direct-name {
       font-size: .82rem; color: var(--ink); flex: 1;
-      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+      line-height: 1.5;
     }
     #directResults .direct-arrow {
       color: var(--gray-soft); font-size: .9rem; flex-shrink: 0;
@@ -1187,6 +1187,44 @@
       -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 26%, #000 90%, transparent 100%);
               mask-image: linear-gradient(90deg, transparent 0, #000 26%, #000 90%, transparent 100%);
     }
+  }
+  /* ---------- 內頁窄版標題列 ---------- */
+  body.inner .header-inner { --art-w: 340px; }
+  body.inner .brand-text p, body.inner .header-meta { display: none; }
+  @media (max-width: 600px) {
+    body.inner .header-inner { --row1: 68px; padding-bottom: 0; }
+    body.inner .header-art { left: auto; width: calc(68px * 3.027);
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 22%);
+              mask-image: linear-gradient(90deg, transparent, #000 22%); }
+    .chapter-filter-row { flex-wrap: nowrap; overflow-x: auto; }
+    .chapter-filter-label, .chapter-filter-chip { flex: 0 0 auto; }
+    .chapter-filter-chip { white-space: nowrap; max-width: none; }
+  }
+  /* ---------- 表格過濾提示、首頁無結果、鍵盤焦點 ---------- */
+  .article-body .table-note { white-space: normal; display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+    margin: 8px 0; padding: 8px 12px; background: var(--tea-tint); border: 1px solid var(--tea-light);
+    border-radius: 4px; font-size: 13px; line-height: 1.6; color: var(--ink); }
+  #homeEmpty { text-align: center; padding: 24px 12px; color: var(--gray); font-size: 14px; line-height: 1.8; }
+  [data-kb]:focus-visible { outline: 2px solid var(--tea-dark); outline-offset: -2px; }
+  /* ---------- 條文頁常駐工具列 ---------- */
+  #stickyBar { position: fixed; top: 0; left: 0; right: 0; z-index: 20; display: none;
+    background: var(--bg); border-bottom: 1px solid var(--line); box-shadow: var(--shadow); }
+  #stickyBar.show { display: block; }
+  #stickyBar .sb-inner { max-width: 1080px; margin: 0 auto; padding: 8px 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  #stickyBar .sb-title { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+    font-family: "Noto Serif TC", serif; font-weight: 700; font-size: 14px; }
+  #stickyBar input { order: 1; flex: 1 0 100%; min-width: 0; padding: 7px 12px; font: inherit; font-size: 16px;
+    color: var(--ink); background: transparent; border: 1px solid var(--line); border-radius: 8px; }
+  @media (min-width: 700px) { #stickyBar input { order: 0; flex: 0 1 320px; font-size: 14px; } }
+  /* ---------- 表頭固定、深色模式按鈕文字 ---------- */
+  .article-card { overflow: clip; }
+  .article-body .table-scroll:not(.wide) { overflow: visible; }
+  .article-body .table-scroll.wide { overflow: auto; max-height: 70vh; }
+  .article-body table thead { position: sticky; top: var(--sb-h, 0px); z-index: 2; background: #FFFDF8; }
+  .article-body .table-scroll.wide table thead { top: 0; }
+  @media (prefers-color-scheme: dark) {
+    .article-body table thead { background: #221E19; }
+    .chapter-filter-chip.active, .external-link-btn, .external-link-btn:hover { color: #1A1612; }
   }
 </style>
 </head>
@@ -1215,6 +1253,15 @@
   </div>
 </div>
 
+<div id="stickyBar">
+  <div class="sb-inner">
+    <button type="button" class="mini-btn" id="sbBack">← 返回</button>
+    <span class="sb-title" id="sbTitle"></span>
+    <input id="sbSearch" type="search" placeholder="搜尋條文關鍵字…" aria-label="搜尋條文關鍵字">
+    <button type="button" class="mini-btn" id="sbTop">回頂端</button>
+  </div>
+</div>
+
 <main>
 
   <!-- ===== 第一層：分類頁 ===== -->
@@ -1226,7 +1273,7 @@
 
   <!-- ===== 第二層：法規列表頁 ===== -->
   <section id="view-list" class="view">
-    <div class="back-btn" onclick="goHome()">
+    <div class="back-btn" role="button" tabindex="0" data-kb onclick="goHome()">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
       返回分類頁
     </div>
@@ -1249,7 +1296,7 @@
 
   <!-- ===== 第三層：法規條文頁 ===== -->
   <section id="view-detail" class="view">
-    <div class="back-btn" onclick="goList()">
+    <div class="back-btn" role="button" tabindex="0" data-kb onclick="goList()">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
       返回法規列表
     </div>
@@ -1303,7 +1350,7 @@
 </footer>
 
 <script>
-  const SITE_UPDATED = "2026/11"; // ← 每次更新網站時改這裡
+  const SITE_UPDATED = "2026/12"; // ← 每次更新網站時改這裡
 
   // ---- 分類資料（第一層）----
   // ordinal 採用傳統法規彙編慣用的中文大寫數字，呼應「六法全書」式的分類語彙
@@ -1612,6 +1659,8 @@
 
   function renderGrid(list) {
     grid.innerHTML = '';
+    const oldEmpty = document.getElementById('homeEmpty');
+    if (oldEmpty) oldEmpty.remove();
     list.forEach((cat, idx) => {
       const card = document.createElement('div');
       card.className = 'card';
@@ -2838,6 +2887,15 @@ Object.assign(lawArticles, {"食品安全衛生管理法修正草案_行政院_2
 
   let activeChapter = null;
 
+  function makeKb(el) { el.setAttribute('role','button'); el.tabIndex=0; el.setAttribute('data-kb',''); }
+  // Enter／空白鍵操作自訂按鈕
+  document.addEventListener('keydown', e => {
+    const t = e.target;
+    if (!t.matches) return;
+    if (t.matches('[data-kb]') && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); t.click(); }
+    else if (e.key === ' ' && t.matches('.card, .law-item')) { e.preventDefault(); t.click(); }
+  });
+
   function renderChapterFilter(articles) {
     const row = document.getElementById('chapterFilterRow');
     row.innerHTML = '';
@@ -2854,12 +2912,13 @@ Object.assign(lawArticles, {"食品安全衛生管理法修正草案_行政院_2
 
     const label = document.createElement('span');
     label.className = 'chapter-filter-label';
-    label.textContent = '節選節\uff1a';
+    label.textContent = '篩選章節\uff1a';
     row.appendChild(label);
 
     const allChip = document.createElement('span');
     allChip.className = 'chapter-filter-chip active';
     allChip.textContent = '全部';
+    makeKb(allChip); allChip.setAttribute('aria-pressed','true');
     allChip.addEventListener('click', () => {
       activeChapter = null;
       updateChapterFilter(articles);
@@ -2871,6 +2930,7 @@ Object.assign(lawArticles, {"食品安全衛生管理法修正草案_行政院_2
       chip.className = 'chapter-filter-chip';
       chip.textContent = ch;
       chip.dataset.chapter = ch;
+      makeKb(chip); chip.setAttribute('aria-pressed','false');
       chip.addEventListener('click', () => {
         activeChapter = ch;
         updateChapterFilter(articles);
@@ -2888,6 +2948,9 @@ Object.assign(lawArticles, {"食品安全衛生管理法修正草案_行政院_2
       }
     });
 
+    document.querySelectorAll('.chapter-filter-chip').forEach(c =>
+      c.setAttribute('aria-pressed', String(c.classList.contains('active'))));
+
     const filtered = activeChapter
       ? articles.filter(a => a.chapter === activeChapter)
       : articles;
@@ -2904,6 +2967,7 @@ Object.assign(lawArticles, {"食品安全衛生管理法修正草案_行政院_2
       const chip = document.createElement('span');
       chip.className = 'jump-chip';
       chip.textContent = a.no;
+      makeKb(chip);
       chip.addEventListener('click', () => jumpToArticle(a.no));
       row.appendChild(chip);
     });
@@ -2913,6 +2977,7 @@ Object.assign(lawArticles, {"食品安全衛生管理法修正草案_行政院_2
     const el = document.querySelector(`.article-card[data-no="${CSS.escape(no)}"]`);
     if (!el) return;
     el.classList.add('open');
+    el.querySelector('.article-head').setAttribute('aria-expanded','true');
     el.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
@@ -3155,6 +3220,45 @@ Object.assign(lawArticles, {"食品安全衛生管理法修正草案_行政院_2
     return html;
   }
 
+  // 表格有列被搜尋過濾時，明示列數並可切換完整表格
+  function addTableNote(container, table, fullTable, titles, shown, total) {
+    const note = document.createElement('div');
+    note.className = 'table-note';
+    const text = document.createElement('span');
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'mini-btn';
+    const filteredText = shown
+      ? `搜尋中：此表僅顯示 ${shown}／${total} 列`
+      : `搜尋中：此表沒有符合的列，已隱藏（共 ${total} 列）`;
+    const before = { box: container.style.display, titles: titles.map(e => e.style.display) };
+    let full = false;
+    const label = () => {
+      text.textContent = full ? `目前顯示完整表格（共 ${total} 列）` : filteredText;
+      btn.textContent = full ? '只看符合的列' : '顯示完整表格';
+    };
+    btn.addEventListener('click', () => {
+      full = !full;
+      if (full) { table.replaceWith(fullTable); container === table || (container.style.display = ''); }
+      else { fullTable.replaceWith(table); container === table || (container.style.display = before.box); }
+      if (container === table) table.style.display = before.box;
+      titles.forEach((e, i) => { e.style.display = full ? '' : before.titles[i]; });
+      label();
+    });
+    label();
+    note.append(text, btn);
+    // 放在表格（及其標題）之前
+    (titles[0] || (container === table ? table : container)).before(note);
+  }
+
+  // 表格放得下版面：表頭隨頁面固定；太寬需橫向捲動：改在框內上下捲動並固定表頭
+  const tableWatcher = new ResizeObserver(entries => entries.forEach(({ target }) => {
+    if (!target.clientWidth) return;
+    const table = target.querySelector('table');
+    if (table) target.classList.toggle('wide', table.offsetWidth > target.clientWidth + 1);
+  }));
+  function watchTable(box) { if (box.classList.contains('table-scroll')) tableWatcher.observe(box); }
+
     function renderArticleList(articles, q) {
     const list = document.getElementById('articleList');
     list.innerHTML = '';
@@ -3198,8 +3302,11 @@ Object.assign(lawArticles, {"食品安全衛生管理法修正草案_行政院_2
         </div>
         <div class="article-body">${formatContent(a.content, q)}</div>
       `;
-      card.querySelector('.article-head').addEventListener('click', () => {
-        card.classList.toggle('open');
+      const head = card.querySelector('.article-head');
+      makeKb(head);
+      head.setAttribute('aria-expanded', String(card.classList.contains('open')));
+      head.addEventListener('click', () => {
+        head.setAttribute('aria-expanded', String(card.classList.toggle('open')));
       });
 
       // 若有搜尋關鍵字，對 reg-table-block 內的 text node 做 DOM-level highlight
@@ -3234,6 +3341,9 @@ Object.assign(lawArticles, {"食品安全衛生管理法修正草案_行政院_2
       // 若有搜尋關鍵字，過濾表格中不相關的列
       if (q) {
         const terms = queryTerms(q);
+        // 過濾前先留一份完整表格，供「顯示完整表格」切換
+        const fullTables = new Map();
+        card.querySelectorAll('table').forEach(t => fullTables.set(t, t.cloneNode(true)));
         card.querySelectorAll('table').forEach(table => {
           const tbody = table.querySelector('tbody');
           if (!tbody) return;
@@ -3268,6 +3378,7 @@ Object.assign(lawArticles, {"食品安全衛生管理法修正草案_行政院_2
             }
           }
           const thead = table.querySelector('thead');
+          const fullTable = fullTables.get(table);
           const ctxNorm = normForMatch(
             (thead ? thead.textContent : '') + headings.concat(labels).map(e => e.textContent).join('')
           );
@@ -3376,6 +3487,7 @@ Object.assign(lawArticles, {"食品安全衛生管理法修正草案_行政院_2
             // 完全無命中 → 隱藏 table 及前方所有標題
             container.style.display = 'none';
             headings.concat(labels).forEach(el => { el.style.display = 'none'; });
+            addTableNote(container, table, fullTable, headings.concat(labels), 0, rows.length);
             return;
           }
 
@@ -3411,11 +3523,21 @@ Object.assign(lawArticles, {"食品安全衛生管理法修正草案_行政院_2
               if (ref) target.insertBefore(clone, ref); else target.appendChild(clone);
             });
           }
+          const shown = rows.filter(tr => tr.style.display !== 'none').length;
+          if (shown < rows.length) addTableNote(container, table, fullTable, headings.concat(labels), shown, rows.length);
         });
       }
 
       list.appendChild(card);
     });
+
+    // 條號鈕只留畫面上有的條文
+    const shownNos = new Set(Array.from(list.querySelectorAll('.article-card'), c => c.dataset.no));
+    document.querySelectorAll('#jumpRow .jump-chip').forEach(c => {
+      c.style.display = shownNos.has(c.textContent) ? '' : 'none';
+    });
+    document.getElementById('jumpRow').style.display = shownNos.size ? '' : 'none';
+    list.querySelectorAll('.table-scroll, .reg-table-block').forEach(watchTable);
 
     document.getElementById('matchInfo').textContent = q
       ? `符合關鍵字「${q}」共 ${matchCount} 條`
@@ -3429,6 +3551,7 @@ Object.assign(lawArticles, {"食品安全衛生管理法修正草案_行政院_2
   function setAllExpanded(expand) {
     document.querySelectorAll('#articleList .article-card').forEach(c => {
       c.classList.toggle('open', expand);
+      c.querySelector('.article-head').setAttribute('aria-expanded', String(expand));
     });
   }
 
@@ -3442,8 +3565,32 @@ Object.assign(lawArticles, {"食品安全衛生管理法修正草案_行政院_2
   });
 
   // 只在第一層（分類頁）顯示全站搜尋框，第二、三層隱藏以免混淆
+  // ---- 網址狀態：返回鍵、重新整理、分享連結 ----
+  let restoring = false;
+  function setRoute(hash) {
+    if (restoring || location.hash === hash) return;
+    history.pushState(null, '', hash || location.pathname + location.search);
+  }
+  function applyRoute() {
+    restoring = true;
+    try {
+      const m = location.hash.match(/^#(cat|law)=(.*)$/);
+      const key = m ? decodeURIComponent(m[2]) : '';
+      const cat = m && categories.find(c => m[1] === 'cat' ? c.title === key : c.laws.includes(key));
+      if (!cat) { goHome(); return; }
+      openCategory(cat);
+      if (m[1] === 'law') openLaw(cat, key);
+    } catch (err) {
+      goHome();
+    } finally {
+      restoring = false;
+    }
+  }
+  window.addEventListener('popstate', applyRoute);
+
   function syncGlobalSearch(onHome) {
     document.getElementById('globalSearchWrap').style.display = onHome ? '' : 'none';
+    document.body.classList.toggle('inner', !onHome);
   }
 
   function openCategory(cat) {
@@ -3458,6 +3605,7 @@ Object.assign(lawArticles, {"食品安全衛生管理法修正草案_行政院_2
     document.getElementById('view-detail').classList.remove('active');
     document.getElementById('view-list').classList.add('active');
     syncGlobalSearch(false);
+    setRoute('#cat=' + encodeURIComponent(cat.title));
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
@@ -3501,6 +3649,7 @@ Object.assign(lawArticles, {"食品安全衛生管理法修正草案_行政院_2
     document.getElementById('view-list').classList.remove('active');
     document.getElementById('view-detail').classList.add('active');
     syncGlobalSearch(false);
+    setRoute('#law=' + encodeURIComponent(raw));
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
@@ -3512,12 +3661,14 @@ Object.assign(lawArticles, {"食品安全衛生管理法修正草案_行政院_2
     document.getElementById('view-detail').classList.remove('active');
     document.getElementById('view-home').classList.add('active');
     syncGlobalSearch(true);
+    setRoute('');
   }
 
   function goList() {
     document.getElementById('view-detail').classList.remove('active');
     document.getElementById('view-list').classList.add('active');
     syncGlobalSearch(false);
+    if (currentCat) setRoute('#cat=' + encodeURIComponent(currentCat.title));
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
@@ -3603,6 +3754,104 @@ Object.assign(lawArticles, {"食品安全衛生管理法修正草案_行政院_2
     "修正草案": "修正草案",
   };
 
+  // ---- 關鍵字對應法規（不搜條文內文；新增關鍵字改這裡）----
+  const keywordLaws = [
+    { law: '食品添加物使用範圍及限量暨規格標準',
+      words: ['防腐劑','殺菌劑','抗氧化劑','漂白劑','保色劑','膨脹劑','品質改良劑','營養添加劑','著色劑','香料','調味劑','甜味劑','黏稠劑','糊料','結著劑','食品工業用化學藥品','溶劑','乳化劑','苯甲酸','己二烯酸','山梨酸','丙酸','去水醋酸','亞硝酸鹽','硝酸鹽','亞硫酸鹽','二氧化硫','過氧化氫','阿斯巴甜','蔗糖素','糖精','甜菊醣苷','味精','檸檬酸','磷酸鹽','碳酸氫鈉','BHA','BHT'] },
+    { law: '食品中污染物質及毒素衛生標準_20260701',
+      words: ['重金屬','鉛','鎘','汞','甲基汞','砷','無機砷','錫','銅','黃麴毒素','赭麴毒素','棒麴毒素','橘黴素','脫氧雪腐鐮刀菌烯醇','玉米赤黴毒素','伏馬毒素','真菌毒素','麻痺性貝毒','組織胺','3-單氯丙二醇','芥酸','氰酸','苯駢芘','苯(a)駢芘'] },
+    { law: '食品中微生物衛生標準_20201006',
+      words: ['大腸桿菌','大腸桿菌群','沙門氏菌','李斯特菌','單核球增多性李斯特菌','金黃色葡萄球菌','生菌數','腸桿菌科','阪崎腸桿菌','綠膿桿菌','腸炎弧菌','糞便性鏈球菌','腸毒素'] },
+    { law: '食品含戴奧辛及多氯聯苯處理規範_20200415',
+      words: ['戴奧辛','多氯聯苯'] },
+    { law: '天然食用色素衛生標準_20240101',
+      words: ['紅麴色素','梔子','胭脂樹','葉綠素','甜菜','薑黃','葉黃素'] },
+    { law: '加工助劑衛生標準_20200811',
+      words: ['己烷','樹脂'] },
+    { law: '食品器具容器包裝衛生標準附表_20230111',
+      words: ['塑化劑','雙酚','聚乙烯','聚丙烯','聚氯乙烯','聚苯乙烯','聚碳酸酯','聚乳酸','橡膠','金屬罐','奶瓶','溶出試驗','材質試驗'] },
+    { law: '包裝食品營養標示應遵行事項_20240701',
+      words: ['熱量','蛋白質','脂肪','飽和脂肪','反式脂肪','碳水化合物','膳食纖維','每日參考值'] },
+    { law: '食品過敏原標示規定_20190101',
+      words: ['甲殼類','芒果','花生','牛奶','羊奶','蛋','堅果','芝麻','麩質','大豆','魚類','亞硫酸鹽','二氧化硫'] },
+    { law: '食品及其相關產品回收銷毀處理辦法_20260203',
+      words: ['召回','下架','銷毀'] },
+    { law: '市售包裝食品有效日期評估指引_20130424',
+      words: ['保存期限','賞味期限','保存試驗'] },
+    { law: '食品中原子塵或放射能污染容許量標準_20160118',
+      words: ['銫'] },
+    { law: '食品用洗潔劑衛生標準_20240911',
+      words: ['螢光增白劑'] },
+    { law: '食品器具容器包裝衛生標準附表_20230111',
+      words: ['螢光增白劑'] },
+    { law: '食品工廠建築及設備設廠標準_20180927',
+      words: ['餘氯','病媒','洗手'] },
+    { law: '自來水水質標準_20030820',
+      words: ['餘氯'] },
+    { law: '飲用水水質標準_20170110',
+      words: ['餘氯'] },
+    { law: '食品良好衛生規範準則_20250604',
+      words: ['病媒','洗手'] },
+    { law: '食品工廠及食品製造場所之場區動線規劃作業指引_20241225',
+      words: ['洗手'] },
+    { law: '食品良好衛生規範準則問答集_202508',
+      words: ['健康檢查'] },
+    { law: '食品安全管制系統準則_20180501',
+      words: ['危害分析','重要管制點','矯正措施'] },
+    { law: '食品業者專門職業或技術證照人員設置及管理辦法_20201106',
+      words: ['技師','營養師'] },
+    { law: '食品製造工廠衛生管理人員設置辦法_20190409',
+      words: ['技師','營養師'] },
+    { law: '食品安全衛生管理法_20190612',
+      words: ['基因改造','原產地'] },
+    { law: '114年版-食品標示問答集彙整手冊',
+      words: ['基因改造','原產地'] },
+    { law: '降低食品中多環芳香族碳氫化合物含量之作業指引_20210112',
+      words: ['苯駢芘'] },
+    { law: '食品製造工廠衛生管理人員設置辦法_20190409',
+      words: ['衛管','衛管人員','衛生管理人員'] },
+    { law: '應置衛生管理人員之食品製造工廠類別及規模_20190409',
+      words: ['衛管','衛管人員','衛生管理人員'] },
+    { law: '食品及相關產品輸入查驗辦法_20250821',
+      words: ['報驗','邊境查驗'] },
+    { law: '食品及相關產品輸入查驗作業要點_20220511',
+      words: ['報驗','邊境查驗'] },
+    { law: '食品安全衛生管理法_20190612',
+      words: ['罰鍰','廣告','療效','製造日期','淨重','國內負責廠商','自主檢驗'] },
+    { law: '食品安全衛生管理法施行細則_20170713',
+      words: ['製造日期','淨重','內容量','國內負責廠商'] },
+    { law: '包裝食品裝量檢驗法_19911114',
+      words: ['內容量'] },
+    { law: '食品製造工廠衛生管理人員設置辦法_20190409',
+      words: ['衛生講習','食品技師'] },
+    { law: '食品業者專門職業或技術證照人員設置及管理辦法_20201106',
+      words: ['衛生講習','食品技師'] },
+    { law: '食品良好衛生規範準則_20250604',
+      words: ['從業人員','交叉污染','清洗消毒','留樣'] },
+    { law: '食品工廠建築及設備設廠標準_20180927',
+      words: ['清洗消毒'] },
+    { law: '食品安全管制系統準則_20180501',
+      words: ['管制小組'] },
+    { law: '問答集_202510',
+      words: ['自主檢驗','強制檢驗'] },
+    { law: '問答集_二級品管_20240314',
+      words: ['一級品管','三級品管'] },
+    { law: '應建立食品追溯追蹤系統之食品業者修正規定_20240425',
+      words: ['電子發票'] },
+    { law: '食品及其相關產品回收銷毀處理辦法_20260203',
+      words: ['下架回收'] },
+    { law: '食品安全衛生管理法修正草案_行政院_20260723',
+      words: ['預防性下架'] },
+    { law: '食品中原子塵或放射能污染容許量標準_20160118',
+      words: ['碘一三一'] },
+    { law: '114年版-食品標示問答集彙整手冊',
+      words: ['基改'] }
+  ];
+  function lawsForKeyword(q) {
+    const n = normForMatch(q);
+    return keywordLaws.filter(k => k.words.some(w => normForMatch(w) === n)).map(k => k.law);
+  }
+
   let _directMatches = [];
 
   function goDirect(i) {
@@ -3622,6 +3871,7 @@ Object.assign(lawArticles, {"食品安全衛生管理法修正草案_行政院_2
         return `<div class="direct-item" data-idx="${i}" onclick="goDirect(${i})">
           <span class="direct-cat">${cat.ordinal} ${cat.title.replace(/<br\s*\/?>/gi, '')}</span>
           <span class="direct-name">${name}</span>
+          ${matches[i].byKeyword ? '<span class="direct-cat">關鍵字對應</span>' : ''}
           <span class="direct-arrow">›</span>
         </div>`;
       }).join('');
@@ -3638,8 +3888,11 @@ Object.assign(lawArticles, {"食品安全衛生管理法修正草案_行政院_2
     const expanded = searchAliases[q] || searchAliases[qLower] || null;
     const terms = expanded ? [qLower, expanded.toLowerCase()] : [qLower];
 
+    const mapped = lawsForKeyword(q);
+
     // Layer 1: filter category cards
     const filtered = categories.filter(c =>
+      c.laws.some(raw => mapped.includes(raw)) ||
       terms.some(t => c.title.toLowerCase().includes(t) || c.desc.toLowerCase().includes(t)) ||
       c.laws.some(raw => typeof raw === 'string' && terms.some(t => parseLawName(raw).name.toLowerCase().includes(t)))
     );
@@ -3649,13 +3902,35 @@ Object.assign(lawArticles, {"食品安全衛生管理法修正草案_行政院_2
     const directMatches = [];
     categories.forEach(cat => {
       cat.laws.forEach(raw => {
-        if (typeof raw === 'string' && terms.some(t => parseLawName(raw).name.toLowerCase().includes(t))) {
-          directMatches.push({ cat, raw });
+        const byKeyword = mapped.includes(raw);
+        if (byKeyword || (typeof raw === 'string' && terms.some(t => parseLawName(raw).name.toLowerCase().includes(t)))) {
+          directMatches.push({ cat, raw, byKeyword });
         }
       });
     });
     renderDirectResults(directMatches);
+    if (!filtered.length && !directMatches.length) showHomeEmpty(q);
   });
+
+  function showHomeEmpty(q) {
+    const box = document.createElement('div');
+    box.id = 'homeEmpty';
+    box.setAttribute('role', 'status');
+    const p = document.createElement('p');
+    p.textContent = `分類與法規名稱中找不到「${q}」。首頁目前不搜尋條文內文，不代表沒有相關規定。`;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'mini-btn';
+    btn.textContent = '清除搜尋';
+    btn.addEventListener('click', () => {
+      const input = document.getElementById('searchInput');
+      input.value = '';
+      input.dispatchEvent(new Event('input'));
+      input.focus();
+    });
+    box.append(p, btn);
+    document.getElementById('categoryGrid').after(box);
+  }
 
   document.getElementById('lawSearchInput').addEventListener('input', (e) => {
     if (!currentCat) return;
@@ -3694,6 +3969,35 @@ Object.assign(lawArticles, {"食品安全衛生管理法修正草案_行政院_2
             document.getElementById('catCount').textContent = categories.length;
             document.getElementById('dataDate').textContent = SITE_UPDATED;
             renderGrid(categories);
+            applyRoute();
+
+  // ---- 條文頁常駐工具列：原搜尋框捲出畫面後顯示 ----
+  const sb = document.getElementById('stickyBar');
+  const sbSearch = document.getElementById('sbSearch');
+  const mainSearch = document.getElementById('articleSearchInput');
+  function syncStickyBar() {
+    const onDetail = document.getElementById('view-detail').classList.contains('active')
+      && document.getElementById('detailBody').style.display !== 'none';
+    const show = onDetail && (document.activeElement === sbSearch || mainSearch.getBoundingClientRect().bottom < 0);
+    sb.classList.toggle('show', show);
+    document.documentElement.style.setProperty('--sb-h', (show ? sb.offsetHeight : 0) + 'px');
+    if (show) {
+      document.getElementById('sbTitle').textContent = document.getElementById('detailTitle').textContent;
+      if (document.activeElement !== sbSearch) sbSearch.value = mainSearch.value;
+    }
+  }
+  window.addEventListener('scroll', syncStickyBar, { passive: true });
+  window.addEventListener('popstate', () => { sbSearch.blur(); syncStickyBar(); });
+  sbSearch.addEventListener('blur', () => setTimeout(syncStickyBar, 0));
+  sbSearch.addEventListener('input', () => {
+    mainSearch.value = sbSearch.value;
+    mainSearch.dispatchEvent(new Event('input'));
+    // 讓搜尋結果從工具列下方開始
+    const top = document.getElementById('matchInfo').getBoundingClientRect().top + window.scrollY - sb.offsetHeight - 8;
+    window.scrollTo(0, top);
+  });
+  document.getElementById('sbBack').addEventListener('click', () => { sbSearch.blur(); goList(); syncStickyBar(); });
+  document.getElementById('sbTop').addEventListener('click', () => { sbSearch.blur(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
 </script>
 
 </body>
