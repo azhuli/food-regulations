@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>食品法規快速查詢</title>
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#2563eb">
+<meta name="theme-color" content="#ECE0C8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1F1A14" media="(prefers-color-scheme: dark)">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,7 +24,7 @@
     --gray-soft: #6B6255;
     --line: #DCD2BF;
     --seal: #8C4A3A;
-    --muted: #8A8278;
+    --muted: #6B6255;
     --radius: 14px;
     --shadow: 0 2px 10px rgba(59,54,47,0.06), 0 10px 30px rgba(59,54,47,0.05);
   }
@@ -180,7 +181,9 @@
     background: var(--line);
   }
 
-  .section-eyebrow span {
+  .section-eyebrow h2 {
+    margin: 0;
+    font-weight: 400;
     font-size: 13px;
     color: var(--gray);
     letter-spacing: 2px;
@@ -635,7 +638,7 @@
     border: 1px solid var(--line);
     border-radius: 14px;
     overflow: hidden;
-    scroll-margin-top: 90px;
+    scroll-margin-top: 100px;
     transition: border-color .15s ease;
   }
 
@@ -922,7 +925,7 @@
       --gray-soft: #A8937C;
       --line: #42382E;
       --seal: #C87060;
-      --muted: #907860;
+      --muted: #A8937C;
       --shadow: 0 2px 10px rgba(0,0,0,0.4), 0 10px 30px rgba(0,0,0,0.3);
     }
 
@@ -1266,7 +1269,7 @@
 
   <!-- ===== 第一層：分類頁 ===== -->
   <section id="view-home" class="view active">
-    <div class="section-eyebrow"><span>法規分類</span><div class="rule"></div></div>
+    <div class="section-eyebrow"><h2>法規分類</h2><div class="rule"></div></div>
     <div class="grid" id="categoryGrid"></div>
     <div id="directResults"></div>
   </section>
@@ -1321,7 +1324,7 @@
       <div class="jump-row" id="jumpRow"></div>
 
       <div class="expand-toggle-row">
-        <span id="matchInfo"></span>
+        <span id="matchInfo" aria-live="polite"></span>
         <div class="expand-toggle-btns">
           <button class="mini-btn" onclick="setAllExpanded(true)">全部展開</button>
           <button class="mini-btn" onclick="setAllExpanded(false)">全部收合</button>
@@ -1667,7 +1670,7 @@
       card.setAttribute('role', 'button');
       card.setAttribute('tabindex', '0');
       card.innerHTML = `
-        <div class="card-wm">${cat.ordinal.slice(-1)}</div>
+        <div class="card-wm" aria-hidden="true">${cat.ordinal.slice(-1)}</div>
         <div class="card-top">
           <div class="card-heading">
             <div class="ordinal">${cat.ordinal}</div>
@@ -1697,6 +1700,11 @@
 
   // 解析法規名稱結尾的日期標記，例如 "_20190612" → 標籤 2019/06/12
   function parseLawName(raw) {
+    const r = splitLawName(raw);
+    r.name = r.name.replace(/_([^_]+)$/, '（$1）');
+    return r;
+  }
+  function splitLawName(raw) {
     let m = raw.match(/^(.*)_(\d{8})$/);
     if (m) {
       const d = m[2];
