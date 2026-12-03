@@ -1284,6 +1284,8 @@ background:var(--hdr4) right center/contain no-repeat;
 mask-image:linear-gradient(90deg,transparent,#000 16%),linear-gradient(180deg,transparent 8%,#000 24%,#000 76%,transparent 92%);
 -webkit-mask-composite:source-in;mask-composite:intersect}
 }
+#categoryGrid{grid-auto-rows:1fr}
+.card h3 .h3-sub{white-space:nowrap;font-size:15px;letter-spacing:0}
 </style>
 </head>
 <body>
@@ -1729,7 +1731,7 @@ mask-image:linear-gradient(90deg,transparent,#000 16%),linear-gradient(180deg,tr
         <div class="card-top">
           <div class="card-heading">
             <div class="ordinal">${cat.ordinal}</div>
-            <h3>${cat.title}</h3>
+            <h3>${cat.title.replace("（食品業者衛生安全驗證）", '<span class="h3-sub">$&</span>')}</h3>
           </div>
           <div class="card-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${cat.icon}</svg>
