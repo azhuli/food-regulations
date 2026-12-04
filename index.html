@@ -729,6 +729,7 @@
   /* ── reg-table-block：附表直接嵌入 HTML 的表格樣式 ── */
   .article-body .recipe-title { font-weight: 600; margin: 20px 0 8px; padding-bottom: 4px; border-bottom: 1px solid #c9bda6; }
   .article-body .recipe-title:first-child { margin-top: 0; }
+  .article-body .recipe-title.plain { border-bottom: none; padding-bottom: 0; }
   .article-body .recipe-sub { font-weight: 600; margin: 12px 0 6px; }
   .article-body .recipe-p { margin: 6px 0; }
   .article-body table.recipe-table { border-collapse: collapse; width: 100%; max-width: 520px; margin: 4px 0 8px; }
@@ -2945,7 +2946,13 @@ Object.assign(lawArticles, {"食品安全衛生管理法修正草案_行政院_2
   function formatRecipe(text, q) {
     const hl = x => hlText(x, q);
     const table = rs => '<table class="recipe-table">' + rs.map(r => `<tr><td>${hl(r[1])}</td><td class="qty">${hl(r[2])}</td></tr>`).join('') + '</table>';
-    const title = x => `<div class="recipe-title">${hl(x)}</div>`;
+    const title = x => `<div class="recipe-title plain">${hl(x)}</div>`;
+    // 只有整段最大的標題（首行編號標題、且無同層項目）加底線
+    const all = text.split('\n').map(x => x.trim()).filter(Boolean);
+    const num = l => (l.match(/^(\d+(?:\.\d+)+)(?!\d)/) || [])[1];
+    const n0 = all.length ? num(all[0]) : null;
+    const isTop = !!n0 && !/[。，]/.test(all[0]) && /^[^：]*：?$/.test(all[0]) &&
+      !all.slice(1).some(l => { const n = num(l); return n && n.split('.').length === n0.split('.').length; });
     const sub = x => `<div class="recipe-sub">${hl(x)}</div>`;
     const para = t => {
       const m = t.match(/^((?:\d+(?:\.\d+)+\.?\s*|[(（]\d[)）]\s*|[・‧•]\s*|\d\.\s)?[^：。，；]{2,60}(?:（[^）]*）)?[^：。，；]{0,40}：)(.+)$/);
@@ -2956,6 +2963,7 @@ Object.assign(lawArticles, {"食品安全衛生管理法修正草案_行政院_2
     text.split('\n').forEach(line => {
       const t = line.trim();
       if (!t) return;
+      if (isTop && !html && !rows.length && t === all[0]) { html += `<div class="recipe-title">${hl(t)}</div>`; return; }
       const m = rowOf(t);
       if (m) { rows.push(m); return; }
       flush();
